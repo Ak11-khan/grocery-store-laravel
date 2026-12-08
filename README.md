@@ -1,66 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Grocery Store (Laravel version)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This is the Laravel rebuild of my plain PHP project, [grocery-store-php](https://github.com/Ak11-khan/grocery-store-php).
 
-## About Laravel
+I first built the grocery store with plain PHP and MySQL. Then I started rebuilding it in Laravel to learn the framework: routes, controllers, Eloquent models, migrations and Blade layouts.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Status:** work in progress. The admin panel is mostly done. The customer pages are not moved over yet.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+![Brands page](docs/screenshots/brands.png)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## What works
 
-## Learning Laravel
+| Admin area | Add | List | Edit |
+|---|:---:|:---:|:---:|
+| Products | ✅ | ✅ | ⏳ |
+| Brands | ✅ | ✅ | ✅ |
+| Categories | ✅ | ✅ | ✅ |
+| Users | ✅ | ✅ | ⏳ |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- One shared admin layout (Blade `@extends` / `@section`)
+- Form validation with error and success messages
+- Product image upload
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Still to do
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Edit pages for products and users, and delete buttons
+- Customer pages: home, product details, search, cart (still plain PHP copies in `resources/views/publics`)
+- Login and middleware to protect the admin area
 
-## Laravel Sponsors
+## PHP version vs Laravel version
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+| | grocery-store-php | This repo |
+|---|---|---|
+| Pages | One PHP file per page | Routes + controllers + Blade views |
+| Database | `mysqli` queries | Eloquent models + migrations |
+| Layout | Copied into each page | One shared layout |
 
-### Premium Partners
+## Screenshots
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+*Screens shown with demo data.*
 
-## Contributing
+| Brands | User registration |
+|---|---|
+| ![Brands](docs/screenshots/brands.png) | ![User registration](docs/screenshots/user-registration.png) |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Tech stack
 
-## Code of Conduct
+Laravel 10, PHP 8.1, MySQL, Blade
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Run it locally
 
-## Security Vulnerabilities
+```bash
+git clone https://github.com/Ak11-khan/grocery-store-laravel.git
+cd grocery-store-laravel
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-## License
+Set your database name, user and password in `.env`, then:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate
+php artisan storage:link
+php artisan serve
+```
+
+Open http://localhost:8000/admin
